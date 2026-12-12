@@ -24,7 +24,7 @@
 <img align="right" height="220" alt="coding" src="code.gif">
 
 ### 🚀 Sobre mim
-- 🛠️ Criei sozinho o **ScriptNova**, um app de RPA para Windows: você grava uma tarefa uma vez (F8), vê os passos e o **código Python gerado** e roda ou agenda tudo localmente.
+- 🛠️ Criei sozinho o **ScriptNova**, um app de RPA para Windows: você grava uma tarefa uma vez, vê os passos e o **código Python gerado** e roda ou agenda tudo localmente.
 - 🌐 Automação web com **Playwright**, leitura e escrita de **Excel** e fluxos de **WhatsApp** com Kanban, respostas salvas e perfis de **IA**.
 - 📊 Experiência com **Big Data** e análise de dados (regressão, cálculo numérico).
 - 🎨 Também cuido do produto ponta a ponta: site, animações, performance e conversão.
