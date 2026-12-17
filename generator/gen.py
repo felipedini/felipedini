@@ -1,6 +1,6 @@
 """Gera os SVGs animados do README de perfil (estilo terminal, tudo feito de quadradinhos).
 
-Uso: GH_TOKEN=... python generator/gen.py   (roda também na GitHub Action diária)
+Uso: bash generator/fetch.sh && python generator/gen.py   (a Action diária faz o mesmo)
 """
 import base64, hashlib, io, json, os, random, urllib.request
 from datetime import date
@@ -263,25 +263,32 @@ def push():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    import sys
-    if len(sys.argv) > 1:  # JSON já baixado com: gh api graphql -f query=@generator/query.graphql
-        u = json.load(open(sys.argv[1], encoding="utf-8"))["data"]["user"]
-    else:
-        u = gql(open(os.path.join(os.path.dirname(__file__), "query.graphql")).read())["user"]
+    here = os.path.dirname(__file__)
+    u = json.load(open(os.path.join(here, "data", "user.json"), encoding="utf-8"))["data"]["user"]
     cc = u["contributionsCollection"]
     days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
 
+    # commits contados direto dos repositórios (públicos + privados), só os seus
+    per_day = {}
+    for line in open(os.path.join(here, "data", "commits.jsonl"), encoding="utf-8"):
+        c = json.loads(line)
+        if c["l"] in (USER, ""):  # "" = commit seu feito com outro e-mail (não vinculado)
+            per_day[c["d"][:10]] = per_day.get(c["d"][:10], 0) + 1
+    commits = sum(per_day.get(d["date"], 0) for d in days)
+    for d in days:
+        d["contributionCount"] = max(d["contributionCount"], per_day.get(d["date"], 0))
+
+    # cada repositório pesa igual (evita que um repo com libs copiadas domine o gráfico)
+    skip = ("TeX", "Batchfile", "C", "C++", "Cython", "PowerShell", "Shell", "Jupyter Notebook")
     lang = {}
     for r in u["repositories"]["nodes"]:
-        if r["isPrivate"]:
-            continue
-        for e in r["languages"]["edges"]:
-            n = e["node"]["name"]
-            if n in ("TeX", "Batchfile"):  # documentos/scripts, não código de produto
-                continue
-            lang[n] = lang.get(n, 0) + e["size"]
+        edges = [e for e in r["languages"]["edges"] if e["node"]["name"] not in skip]
+        tot = sum(e["size"] for e in edges)
+        for e in edges:
+            lang[e["node"]["name"]] = lang.get(e["node"]["name"], 0) + e["size"] / tot
     langs = sorted(lang.items(), key=lambda x: -x[1])[:6]
     stars = sum(r["stargazerCount"] for r in u["repositories"]["nodes"])
+    contribs = sum(d["contributionCount"] for d in days)
 
     files = {
         "hero.svg": hero(http(u["avatarUrl"], raw=True)),
@@ -296,8 +303,7 @@ def main():
         "stack.svg": stack([("python", "Python"), ("js", "JavaScript"), ("html", "HTML"), ("css", "CSS"),
                             ("nodejs", "Node.js"), ("git", "Git"), ("github", "GitHub"), ("vercel", "Vercel"),
                             ("vscode", "VS Code"), ("windows", "Windows"), ("latex", "LaTeX")]),
-        "stats.svg": stats([("commits", cc["totalCommitContributions"] + cc["restrictedContributionsCount"]),
-                            ("contribs", cc["contributionCalendar"]["totalContributions"]),
+        "stats.svg": stats([("commits", commits), ("contribs", contribs),
                             ("PRs", u["pullRequests"]["totalCount"]), ("issues", u["issues"]["totalCount"]),
                             ("stars", stars), ("repos", u["repositories"]["totalCount"])], langs),
         "streak.svg": streak(days),
