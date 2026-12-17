@@ -316,6 +316,13 @@ def main():
     for name, content in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(content)
+    # troca o ?v= das imagens no README para furar o cache do GitHub
+    import re, time
+    readme = os.path.join(here, "..", "README.md")
+    txt = open(readme, encoding="utf-8").read()
+    ver = time.strftime("%Y%m%d%H%M")
+    txt = re.sub(r'(src="assets/[\w-]+\.svg)(\?v=\d+)?"', lambda m: f'{m.group(1)}?v={ver}"', txt)
+    open(readme, "w", encoding="utf-8", newline="\n").write(txt)
     print("ok", {k: len(v) // 1024 for k, v in files.items()}, "KB")
 
 
