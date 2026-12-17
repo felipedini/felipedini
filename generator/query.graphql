@@ -1,0 +1,16 @@
+{
+  user(login: "felipedini") {
+    avatarUrl(size: 300)
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+    }
+    pullRequests { totalCount }
+    issues { totalCount }
+    repositories(ownerAffiliations: OWNER, first: 100, isFork: false) {
+      totalCount
+      nodes { name isPrivate stargazerCount languages(first: 10) { edges { size node { name } } } }
+    }
+  }
+}

@@ -1,56 +1,40 @@
-<img align="right" src="robot.svg" width="170" alt="Robô de automação">
-
-<h1 align="center">Olá, eu sou o Felipe Dini 👋</h1>
-
 <p align="center">
-  <b>Desenvolvedor Python & Full‑Stack • Criador do ScriptNova • IA & Automação (RPA)</b><br/>
-  📍 São Paulo, Brasil 🇧🇷 — transformando tarefas repetitivas em software que roda sozinho
+  <img src="assets/hero.svg" width="100%" alt="Felipe Dini — Dev Python & Full-Stack, criador do ScriptNova"/>
 </p>
 
 <p align="center">
-  <a href="https://felipe-diniportfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfólio-000000?style=for-the-badge&logo=vercel&logoColor=white"/></a>
-  <a href="https://www.linkedin.com/in/felipe-dini-8a357b169/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-  <a href="mailto:felipehenry2010@hotmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-  <a href="https://www.youtube.com/@visioninsideoficial"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/></a>
-  <a href="https://instagram.com/felipehenrydini"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/></a>
+  <img src="assets/about.svg" width="100%" alt="about: git log --graph"/>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Python+%7C+Automa%C3%A7%C3%A3o+%7C+IA;Grave+uma+vez%2C+automatize+para+sempre" alt="Typing SVG"/>
+  <img src="assets/stack.svg" width="100%" alt="stack: Python, JavaScript, HTML, CSS, Node.js, Git, GitHub, Vercel, VS Code, Windows, LaTeX"/>
 </p>
-
----
-
-<img align="right" height="220" alt="coding" src="code.gif">
-
-### 🚀 Sobre mim
-- 🛠️ Criei sozinho o **ScriptNova**, um app de RPA para Windows: você grava uma tarefa uma vez, vê os passos e o **código Python gerado** e roda ou agenda tudo localmente.
-- 🌐 Automação web com **Playwright**, leitura e escrita de **Excel** e fluxos de **WhatsApp** com Kanban, respostas salvas e perfis de **IA**.
-- 📊 Experiência com **Big Data** e análise de dados (regressão, cálculo numérico).
-- 🎨 Também cuido do produto ponta a ponta: site, animações, performance e conversão.
-
-> ✨ *"Programar não é só escrever linhas — é resolver problemas com criatividade e lógica."*
-
-<br clear="right"/>
-
-### 🧰 Tecnologias
-<p>
-  <img src="https://skillicons.dev/icons?i=python,js,html,css,nodejs,git,github,vercel,vscode,windows,latex" />
-</p>
-
-### ⭐ Projetos em destaque
-| Projeto | Descrição |
-|---|---|
-| [**ScriptNova (sitescript)**](https://github.com/felipedini/sitescript) | Site do ScriptNova com animações de scroll, efeitos 3D e deploy na Vercel |
-| [**regressaolinear**](https://github.com/felipedini/regressaolinear) | Regressão linear em Python |
-| [**HURST**](https://github.com/felipedini/HURST) | Análise com o expoente de Hurst em Python |
-| [**Calendario**](https://github.com/felipedini/Calendario) | Projeto em TeX |
 
 <p align="center">
-  <img alt="Snake animation" src="https://github.com/LuigiGF/LuigiGF/blob/output/github-contribution-grid-snake.svg"/>
+  <img src="assets/stats.svg" width="100%" alt="stats e linguagens"/>
 </p>
 
-### 📊 GitHub Stats
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=felipedini&theme=tokyonight&hide_border=true&locale=pt_BR"/>
+  <img src="assets/streak.svg" width="100%" alt="heatmap de contribuições e sequência"/>
+</p>
+
+### <img src="https://placehold.co/10x10/ff2b36/ff2b36.png"/> projects <sub><code>gh repo list --pinned</code></sub>
+
+<p align="center">
+  <a href="https://github.com/felipedini/ScriptNova"><img src="assets/card-scriptnova.svg" width="49%" alt="ScriptNova"/></a>
+  <a href="https://github.com/felipedini/Felipe-Dini---Portfolio"><img src="assets/card-portfolio.svg" width="49%" alt="Portfólio"/></a>
+  <a href="https://github.com/felipedini/whats"><img src="assets/card-whats.svg" width="49%" alt="whats"/></a>
+  <a href="https://github.com/felipedini/HURST"><img src="assets/card-hurst.svg" width="49%" alt="HURST"/></a>
+</p>
+
+<p align="center">
+  <a href="https://felipe-diniportfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfólio-0d0d0f?style=for-the-badge&logo=vercel&logoColor=ff2b36"/></a>
+  <a href="https://www.linkedin.com/in/felipe-dini-8a357b169/"><img src="https://img.shields.io/badge/LinkedIn-0d0d0f?style=for-the-badge&logo=linkedin&logoColor=ff2b36"/></a>
+  <a href="https://instagram.com/felipehenrydini"><img src="https://img.shields.io/badge/Instagram-0d0d0f?style=for-the-badge&logo=instagram&logoColor=ff2b36"/></a>
+  <a href="https://www.youtube.com/@visioninsideoficial"><img src="https://img.shields.io/badge/YouTube-0d0d0f?style=for-the-badge&logo=youtube&logoColor=ff2b36"/></a>
+  <a href="mailto:felipehenry2010@hotmail.com"><img src="https://img.shields.io/badge/Email-0d0d0f?style=for-the-badge&logo=gmail&logoColor=ff2b36"/></a>
+</p>
+
+<p align="center">
+  <img src="assets/push.svg" width="100%" alt="git push origin main"/>
 </p>
