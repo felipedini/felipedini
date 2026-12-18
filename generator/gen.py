@@ -171,17 +171,18 @@ def stats(nums, langs):
     # grade de linguagens 10x10
     body.append(header(470, 40, "languages", "", 0.2))
     total = sum(v for _, v in langs) or 1
-    shades = ["#ff2b36", "#e8e8e8", "#c41a22", "#8f141b", "#5c0f14", "#3a3a40"]
+    shades = ["#ff2b36", "#e8e8e8", "#c41a22", "#8f141b", "#ff8a8f", "#5c0f14", "#b0b0b8", "#3a3a40"]
     cells, idx = [], 0
     for li, (name, v) in enumerate(langs):
-        c = round(v / total * 100) if li < len(langs) - 1 else 100 - len(cells)
+        c = max(1, round(v / total * 100)) if li < len(langs) - 1 else max(1, 100 - len(cells))
         cells += [shades[li % len(shades)]] * max(0, c)
     cells = (cells + [shades[-1]] * 100)[:100]
+    cells[-1] = shades[(len(langs) - 1) % len(shades)]  # a última linguagem sempre aparece
     for k, col in enumerate(cells):
         r, c = divmod(k, 10)
         body.append(sq(480 + c * 20, 64 + r * 20, 17, col, 0.5 + k * 0.012, 2))
     for li, (name, v) in enumerate(langs):
-        y = 76 + li * 24
+        y = 76 + li * 22
         body.append(f'<g class="in" style="animation-delay:{1.2 + li*0.1:.2f}s"><rect x="700" y="{y-9}" width="10" height="10" fill="{shades[li % len(shades)]}"/>'
                     f'<text x="718" y="{y}" font-size="12">{name}</text>'
                     f'<text x="830" y="{y}" font-size="12" text-anchor="end" class="dim">{v/total*100:.1f}%</text></g>')
@@ -269,24 +270,60 @@ def main():
     days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
 
     # commits contados direto dos repositórios (públicos + privados), só os seus
-    per_day = {}
+    per_day, seen = {}, set()
     for line in open(os.path.join(here, "data", "commits.jsonl"), encoding="utf-8"):
         c = json.loads(line)
+        if c.get("s") in seen:
+            continue
+        seen.add(c.get("s"))
         if c["l"] in (USER, ""):  # "" = commit seu feito com outro e-mail (não vinculado)
             per_day[c["d"][:10]] = per_day.get(c["d"][:10], 0) + 1
     commits = sum(per_day.get(d["date"], 0) for d in days)
     for d in days:
         d["contributionCount"] = max(d["contributionCount"], per_day.get(d["date"], 0))
 
-    # cada repositório pesa igual (evita que um repo com libs copiadas domine o gráfico)
+    # tamanho do código seu por linguagem (pastas de bibliotecas e builds ficam de fora)
     skip = ("TeX", "Batchfile", "C", "C++", "Cython", "PowerShell", "Shell", "Jupyter Notebook")
-    lang = {}
+    ext = {".py": "Python", ".rs": "Rust", ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript",
+           ".ts": "TypeScript", ".tsx": "TypeScript", ".html": "HTML", ".css": "CSS", ".scss": "SCSS",
+           ".go": "Go", ".java": "Java", ".kt": "Kotlin", ".cs": "C#", ".qml": "QML", ".vue": "Vue",
+           ".svelte": "Svelte", ".dart": "Dart", ".rb": "Ruby", ".php": "PHP", ".sql": "SQL"}
+    def is_vendor(path, size):
+        """Código de terceiros, builds e pastas ocultas não contam como seu."""
+        parts = path.split("/")
+        for d in parts[:-1]:
+            dl = d.lower()
+            if (d.startswith(".") or dl.startswith(("venv", "env", "virtualenv")) or dl in (
+                    "node_modules", "site-packages", "lib", "target", "dist", "build", "vendor", "out",
+                    "release", "__pycache__", "third_party", "external", "wa-js")):
+                return True
+        name = parts[-1].lower()
+        return ".min." in name or (name.endswith((".js", ".css")) and (size or 0) > 200_000)
+
+    per_repo = {}
     for r in u["repositories"]["nodes"]:
-        edges = [e for e in r["languages"]["edges"] if e["node"]["name"] not in skip]
-        tot = sum(e["size"] for e in edges)
-        for e in edges:
-            lang[e["node"]["name"]] = lang.get(e["node"]["name"], 0) + e["size"] / tot
-    langs = sorted(lang.items(), key=lambda x: -x[1])[:6]
+        per_repo[r["name"]] = {e["node"]["name"]: e["size"] for e in r["languages"]["edges"]}
+    from_tree = {}
+    trees = os.path.join(here, "data", "trees.jsonl")
+    for line in (open(trees, encoding="utf-8") if os.path.exists(trees) else []):
+        t = json.loads(line)
+        found = {}
+        for path, size in t["files"]:
+            if is_vendor(path, size):
+                continue
+            n = ext.get(os.path.splitext(path)[1].lower())
+            if n:
+                found[n] = found.get(n, 0) + (size or 0)
+        repo = from_tree.setdefault(t["r"], {})
+        for n, v in found.items():  # cada linguagem: maior tamanho entre as branches (ex.: Rust só na branch Rust)
+            repo[n] = max(repo.get(n, 0), v)
+    per_repo.update(from_tree)  # quando temos os arquivos, eles valem mais que a contagem do GitHub (que inclui libs)
+    lang = {}
+    for sizes in per_repo.values():
+        for n, v in sizes.items():
+            if n not in skip and v:
+                lang[n] = lang.get(n, 0) + v
+    langs = sorted(lang.items(), key=lambda x: -x[1])[:8]
     stars = sum(r["stargazerCount"] for r in u["repositories"]["nodes"])
     contribs = sum(d["contributionCount"] for d in days)
 
@@ -301,7 +338,7 @@ def main():
             ("init: dev Python, Big Data e cálculo numérico, São Paulo", False),
         ]),
         "stack.svg": stack([("python", "Python"), ("js", "JavaScript"), ("html", "HTML"), ("css", "CSS"),
-                            ("nodejs", "Node.js"), ("git", "Git"), ("github", "GitHub"), ("vercel", "Vercel"),
+                            ("ts", "TypeScript"), ("rust", "Rust"), ("nodejs", "Node.js"), ("git", "Git"), ("github", "GitHub"), ("vercel", "Vercel"),
                             ("vscode", "VS Code"), ("windows", "Windows"), ("latex", "LaTeX")]),
         "stats.svg": stats([("commits", commits), ("contribs", contribs),
                             ("PRs", u["pullRequests"]["totalCount"]), ("issues", u["issues"]["totalCount"]),
